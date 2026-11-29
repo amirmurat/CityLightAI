@@ -28,6 +28,12 @@ export async function verifyOnChain(run:Run,chain:Chain,rpc:string){
  if(!previous.equals(state.subarray(160,192)))throw Error('Registry head mismatch');
  return {...chain,status:'finalized',receipts,verification:{valid:true,tampered_rejected:false,verified_at:new Date().toISOString(),scope:chain.authority===DEMO_AUTHORITY?'trusted-demo-operator':'publisher-attested'}} satisfies Chain;
 }
+export type OnChainReceipt={hash:string;publisher:string;sequence:number;previous:string;commitment:string;slot:number};
+/** Reads one DecisionReceipt straight from Devnet: the evidence hash the program stored, not a saved copy. */
+export async function readReceipt(rpc:string,address:string):Promise<OnChainReceipt>{
+ const c=connection(rpc);await devnet(c);const data=await read(c,new PublicKey(address),'DecisionReceipt');if(data.length!==184)throw Error('Unexpected receipt size');
+ return {publisher:new PublicKey(data.subarray(40,72)).toBase58(),sequence:Number(data.readBigUInt64LE(72)),hash:data.subarray(80,112).toString('hex'),previous:data.subarray(112,144).toString('hex'),commitment:data.subarray(144,176).toString('hex'),slot:Number(data.readBigUInt64LE(176))};
+}
 export async function publishRun(run:Run,rpc:string,progress:(chain:Chain)=>void):Promise<Chain>{
  const wallet=getWallet();if(!wallet.publicKey)throw Error('Connect your wallet first');const authority=wallet.publicKey,c=connection(rpc);await devnet(c);
  const deployed=await c.getAccountInfo(id);if(!deployed?.executable)throw Error('Audit program is unavailable on this RPC');const registry=registryAddress(authority,run.metadata.run_id);

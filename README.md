@@ -14,9 +14,9 @@ CityLightAI — адаптивный светофор с проверяемым 
 | Техническая реализация | Сайт с анализом видео в браузере, подключение Phantom/Solflare, публикация и проверка в Devnet; программа на Rust + Anchor (`programs/citylight_audit`) |
 | Применение Web3 | Журнал решений на PDA, цепочка хешей, проверка публикатора; блок **Try to fake it** — подменить данные и увидеть, что Solana их отвергает |
 | GitHub и документация | Этот README, `docs/` (архитектура, данные, симуляция), тесты Python и TypeScript |
-| Live demo | [amirmurat.github.io/CityLightAI](https://amirmurat.github.io/CityLightAI/): 1 · See the queue → 2 · Understand the decision → 3 · Check on Solana → Try to fake it |
+| Live demo | [amirmurat.github.io/CityLightAI](https://amirmurat.github.io/CityLightAI/): 1 See the queue → 2 Why this timing → 3 Check on Solana → Try to fake it |
 
-**Как показать Web3 за 30 секунд:** в блоке «Try to fake it» выбрать решение #1 → «Verify against Solana» (хеш совпадает с хешем, прочитанным из Devnet) → «Change the data (B +5 cars)» → снова «Verify against Solana» → «Rejected».
+**Как показать Web3 за 30 секунд:** кнопка «3 Check on Solana» вверху → решение #1 → «Verify against Solana» (MATCH: хеш совпал с хешем, прочитанным из Devnet) → «Edit data (B +5)» → снова «Verify against Solana» → REJECTED.
 
 ### Start the browser edition locally
 

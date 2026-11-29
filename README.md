@@ -4,6 +4,20 @@
 
 **Browser edition:** open the [CityLightAI website](https://amirmurat.github.io/CityLightAI/), run real YOLOX analysis on the reference or your own short video, inspect the recommendations, and optionally publish evidence through Phantom/Solflare on Devnet. No Python installation, cloud VM or private publisher key is required by the website. See [browser usage, limitations and deployment](docs/BROWSER.md).
 
+## Demo Day · кратко по-русски
+
+CityLightAI — адаптивный светофор с проверяемым журналом решений в Solana. Камера (YOLOX в браузере) считает очередь на подходах A и B, контроллер с правилами безопасности рекомендует, кому дать зелёный, а отпечаток (SHA-256) каждого решения записывается программой `citylight_audit` в Solana Devnet. Изменить или удалить запись нельзя даже нам.
+
+| Критерий Demo Day | Где это в проекте |
+|---|---|
+| Идея и актуальность | Пробки в Алматы; решения «умного» светофора должен уметь проверить город, водители, суд |
+| Техническая реализация | Сайт с анализом видео в браузере, подключение Phantom/Solflare, публикация и проверка в Devnet; программа на Rust + Anchor (`programs/citylight_audit`) |
+| Применение Web3 | Журнал решений на PDA, цепочка хешей, проверка публикатора; блок **Try to fake it** — подменить данные и увидеть, что Solana их отвергает |
+| GitHub и документация | Этот README, `docs/` (архитектура, данные, симуляция), тесты Python и TypeScript |
+| Live demo | [amirmurat.github.io/CityLightAI](https://amirmurat.github.io/CityLightAI/): 1 See the queue → 2 Why this timing → 3 Check on Solana → Try to fake it |
+
+**Как показать Web3 за 30 секунд:** кнопка «3 Check on Solana» вверху → решение #1 → «Verify against Solana» (MATCH: хеш совпал с хешем, прочитанным из Devnet) → «Edit data (B +5)» → снова «Verify against Solana» → REJECTED.
+
 ### Start the browser edition locally
 
 ```sh
